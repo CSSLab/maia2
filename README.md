@@ -211,6 +211,13 @@ contains tools for extracting intermediate activations and training
 Elo-conditioned probes over 172 chess concepts. It extends the paper's concept
 analysis rather than exactly reproducing every result in Figure 4.
 
+## Individual behavior modeling
+
+The [Maia4All repository](https://github.com/CSSLab/maia4all) builds on Maia-2
+to model individual players from few games. It contains code and data for the
+TMLR 2026 paper
+[Learning to Imitate with Less: Efficient Individual Behavior Modeling in Chess](https://openreview.net/forum?id=iw4kjcw319).
+
 ## Citation
 
 ```bibtex
