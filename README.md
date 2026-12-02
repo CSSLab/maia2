@@ -11,6 +11,12 @@
 > [paper](https://arxiv.org/abs/2605.19091), and
 > [website](https://www.maiachess.com/).
 
+> [!NOTE]
+> [Maia4All](https://github.com/CSSLab/maia4all) adapts Maia-2 to individual
+> players from a small number of games.
+> See its [checkpoints and data](https://huggingface.co/datasets/lilvjosephtang/maia4all)
+> and [paper](https://openreview.net/forum?id=iw4kjcw319).
+
 Maia-2 is a unified, skill-aware chess model for predicting human moves and
 outcomes across Elo levels. This repository is the official implementation of
 the NeurIPS 2024 paper
@@ -211,13 +217,6 @@ contains tools for extracting intermediate activations and training
 Elo-conditioned probes over 172 chess concepts. It extends the paper's concept
 analysis rather than exactly reproducing every result in Figure 4.
 
-## Individual behavior modeling
-
-The [Maia4All repository](https://github.com/CSSLab/maia4all) builds on Maia-2
-to model individual players from few games. It contains code and data for the
-TMLR 2026 paper
-[Learning to Imitate with Less: Efficient Individual Behavior Modeling in Chess](https://openreview.net/forum?id=iw4kjcw319).
-
 ## Citation
 
 ```bibtex
@@ -241,9 +240,21 @@ url={https://openreview.net/forum?id=2ltBRzEHyd}
 }
 ```
 
-Please cite the relevant paper(s) and consider starring both
-[Maia-2](https://github.com/CSSLab/maia2) and
-[Maia-3](https://github.com/CSSLab/maia3).
+```bibtex
+@article{tang2026learning,
+title={Learning to Imitate with Less: Efficient Individual Behavior Modeling in Chess},
+author={Zhenwei Tang and Difan Jiao and Eric Xue and Reid McIlroy-Young and Jon Kleinberg and Siddhartha Sen and Ashton Anderson},
+journal={Transactions on Machine Learning Research},
+issn={2835-8856},
+year={2026},
+url={https://openreview.net/forum?id=iw4kjcw319}
+}
+```
+
+Please cite the relevant paper(s) and consider starring
+[Maia-2](https://github.com/CSSLab/maia2),
+[Maia-3](https://github.com/CSSLab/maia3), and
+[Maia4All](https://github.com/CSSLab/maia4all).
 
 ## Contributing and contact
 
