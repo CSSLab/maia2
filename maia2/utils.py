@@ -127,12 +127,13 @@ def get_side_info(board, move_uci, all_moves_dict):
     to_square_encoded = torch.zeros(64)
     to_square_encoded[move.to_square] = 1
 
-    if move_uci == "e1g1":
+    is_castling = board.is_castling(move)
+    if is_castling and move_uci == "e1g1":
         rook_move = chess.Move.from_uci("h1f1")
         from_square_encoded[rook_move.from_square] = 1
         to_square_encoded[rook_move.to_square] = 1
 
-    if move_uci == "e1c1":
+    if is_castling and move_uci == "e1c1":
         rook_move = chess.Move.from_uci("a1d1")
         from_square_encoded[rook_move.from_square] = 1
         to_square_encoded[rook_move.to_square] = 1
@@ -144,7 +145,7 @@ def get_side_info(board, move_uci, all_moves_dict):
     # Order: Pawn, Knight, Bishop, Rook, Queen, King
     side_info = torch.zeros(6 + 6 + 1)
     side_info[moving_piece.piece_type - 1] = 1
-    if move_uci in ["e1g1", "e1c1"]:
+    if is_castling:
         side_info[3] = 1
     if captured_piece:
         side_info[6 + captured_piece.piece_type - 1] = 1
